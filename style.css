@@ -1,0 +1,53 @@
+/* style.css */
+#gemini-floating-ui {
+    position: fixed; /* 使用 relative 定位，不受页面滚动影响 */
+    z-index: 99999;
+    background-color: none;
+    /* background: #3F5EFB;
+    background: radial-gradient(circle, rgba(63, 94, 251, 1) 0%, rgba(252, 70, 107, 1) 100%); */
+    border: none;
+    /* border-radius: 8px; */
+    padding: 5px;
+    /* box-shadow: 0 2px 10px rgba(83, 228, 102, 0.2); */
+    display: flex;
+    gap: 5px;
+}
+
+
+ 
+
+#gemini-floating-ui button {
+    color: #080000;
+    background-color: #f1c40f;
+    text-shadow: -2px 2px 2px rgb(209 132 0),
+                -2px 2px 2px rgb(209 132 0),
+                -2px 2px 2px rgb(209 132 0),
+                -2px 2px 2px rgb(209 132 0),
+                -2px 2px 2px rgb(209 132 0),
+                -2px 2px 2px rgb(209 132 0);
+    box-shadow: 0px 10px 0px 0px #f39c12;
+    transition: all .1s;
+    
+}
+#gemini-floating-ui button:hover {
+    background-color: #fcdc5e;
+}
+
+#gemini-floating-ui button:active {
+    transform: translate(0,4px);
+    box-shadow: 0px 1px 0px 0px #f39c12;
+}  
+
+.answerStyle {
+        width: 100px;
+        height: 100px;
+        margin: 100px auto;
+        background-color: #ffffff;
+        transition: box-shadow 500ms, transform 0.5s ease-in-out;
+}
+
+
+.answerStyle:hover {
+    box-shadow: 2px 2px 10px -4px rgba(0, 0, 0, 0.3);
+    transform: translateY(-5px);
+}

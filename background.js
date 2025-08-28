@@ -1,6 +1,7 @@
-const API_KEY = "AIzaSyBt8mZSKmRBKab6wCpg27zOKTz5zrX1_yI"; 
-const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=${API_KEY}`;
-
+async function getApiKey() {
+    const data = await chrome.storage.sync.get('geminiApiKey');
+    return data.geminiApiKey;
+}
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     console.log("后台脚本收到消息:", request);
     if (request.action === "processText") {
@@ -12,6 +13,13 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 });
 //TODO：大于20字不要进行添加
 async function callGeminiAPI(task, text) {
+    const apiKey = await getApiKey(); // 在调用前获取密钥
+
+    if (!apiKey) {
+        return "错误：未设置 Gemini API 密钥。请右键点击插件图标，进入“选项”页面进行设置。";
+    }
+
+    const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=${apiKey}`;
 
     let prompt = "";
     if (task === 'translate') {

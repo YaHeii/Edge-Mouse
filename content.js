@@ -1,5 +1,3 @@
-// content.js (已修正版本)
-
 let floatingUI = null;
 
 // 监听鼠标抬起事件
@@ -8,13 +6,13 @@ document.addEventListener('mouseup', function(event) {
     setTimeout(() => {
         const selectedText = window.getSelection().toString().trim();
 
-        // 如果之前有UI，先移除
+
         if (floatingUI && document.body.contains(floatingUI)) {
             document.body.removeChild(floatingUI);
             floatingUI = null;
         }
 
-        // 如果选中了文本，则创建UI
+
         if (selectedText.length > 0) {
             createFloatingUI(event.pageX, event.pageY, selectedText);
         }
@@ -40,7 +38,6 @@ function createFloatingUI(x, y, text) {
         showLoading();
         chrome.runtime.sendMessage({ action: "processText", task: "translate", text: text }, (response) => {
             if (chrome.runtime.lastError) {
-                // 如果发生错误 (比如background.js没响应)
                 displayResult("通信错误，请重载插件。");
                 console.error(chrome.runtime.lastError.message);
             } else if (response && response.result) {
@@ -51,7 +48,6 @@ function createFloatingUI(x, y, text) {
         });
     });
 
-    // 为“解释”按钮添加点击事件
     document.getElementById('explain-btn').addEventListener('click', () => {
         showLoading();
         chrome.runtime.sendMessage({ action: "processText", task: "explain", text: text }, (response) => {
@@ -67,7 +63,7 @@ function createFloatingUI(x, y, text) {
     });
 }
 
-// 显示加载状态的函数b
+// 显示加载状态的函数
 function showLoading() {
     if (floatingUI) {
         floatingUI.innerHTML = "正在思考...";

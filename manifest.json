@@ -11,9 +11,8 @@
   "permissions": [
     "storage" 
   ],
-  "host_permissions": [
-     "*://*.googleapis.com/"
-  ],
+
+  "options_page": "options.html",
   "background": {
     "service_worker": "background.js"
   },
